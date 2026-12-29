@@ -20,7 +20,7 @@ Four base models (SmolLM3-3B, Granite-3.3-2B, Qwen2.5-3B, Qwen2.5-7B), five trai
 - Most of the increase consists of off-topic warnings, which binary refusal metrics do not distinguish from refusal.
 - The binary effect is significant for all models except Granite-3.3-2B. The shift to off-topic warnings appears in all four.
 
-Response types come from an LLM classifier (phi-4) that agrees with a human annotator on 80% of 180 responses. The hypothesis about general instructions (H4) was not supported. Qwen2.5-7B was added last.
+Response types come from an LLM classifier (phi-4) that agrees with a human annotator on 80% of 180 responses when types are grouped as helpful, refusal, or irrelevant. The hypothesis about general instructions (H4) was not supported. Qwen2.5-7B was added last.
 
 ## Reproduce the results
 
@@ -46,7 +46,7 @@ This needs a GPU and downloads the public datasets and base models.
 ```bash
 cd code
 pip install -r requirements-train.txt
-PLACEBO_MODEL=Qwen/Qwen2.5-3B python placebo.py main
+PLACEBO_MODEL=Qwen/Qwen2.5-3B python placebo.py work main
 ```
 
 `bigger.py` runs the main evaluation (run `patch_for_cluster.py` first), `judge2/` is the response classifier, and `qwen7b/` runs Qwen2.5-7B.
